@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.2",
+  "name": "baselinker-mcp",
+  "display_name": "BaseLinker (read-only)",
+  "version": "1.0.0",
+  "description": "Czytaj dane z BaseLinkera w Claude — zamowienia, produkty, faktury, dziennik. Cale API w trybie tylko-do-odczytu.",
+  "long_description": "Serwer MCP do BaseLinkera dla Claude. Jedno generyczne narzedzie wywoluje dowolna metode odczytu BaseLinker API (get*/download*), plus skroty: pelne pobranie zamowien z poprawna paginacja i podsumowanie sprzedazy z dokumentow. Tryb tylko-do-odczytu: metody zapisujace (add/set/update/delete/run...) sa twardo zablokowane w kodzie. Token API podajesz przy instalacji i zostaje na Twoim komputerze.",
+  "author": { "name": "Norbert Sobala", "url": "https://klevio.pl" },
+  "homepage": "https://klevio.pl",
+  "documentation": "https://github.com/NorbertSo/baselinker-mcp",
+  "repository": { "type": "git", "url": "https://github.com/NorbertSo/baselinker-mcp" },
+  "license": "MIT",
+  "keywords": ["baselinker", "e-commerce", "allegro", "zamowienia", "orders", "analytics", "polska", "read-only"],
+  "server": {
+    "type": "python",
+    "entry_point": "server/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--python", "3.11", "--with", "mcp>=1.2.0", "--with", "certifi", "python", "${__dirname}/server/server.py"],
+      "env": { "BASELINKER_TOKEN": "${user_config.api_token}" }
+    }
+  },
+  "tools": [
+    { "name": "baselinker_call", "description": "Wywoluje dowolna metode odczytu BaseLinker API (cale API, read-only)." },
+    { "name": "list_methods", "description": "Sciagawka najczestszych metod odczytu, pogrupowana." },
+    { "name": "get_orders_all", "description": "Pobiera wszystkie zamowienia z poprawna paginacja (omija limit 100/strone)." },
+    { "name": "get_sales_summary", "description": "Przychod z dokumentow (FV+PA) za rok: po miesiacu + top produkty." }
+  ],
+  "tools_generated": false,
+  "user_config": {
+    "api_token": {
+      "type": "string",
+      "title": "Token API BaseLinker",
+      "description": "BaseLinker -> Moje konto -> API -> wygeneruj/skopiuj token.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "python": ">=3.10" }
+  }
+}
