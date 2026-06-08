@@ -4,7 +4,7 @@ Serwer MCP do **BaseLinkera** dla Claude. Daje dostęp do **całego API w trybie
 
 Powstał, bo gotowe konektory do BaseLinkera bywają płytkie albo zwracają błędne dane (np. ignorują paginację i filtry). Ten robi to poprawnie, bezpośrednio na API.
 
-Autor: [Norbert Sobala — klevio.pl](https://klevio.pl)
+> **Autor:** [Norbert Sobala — Klevio](https://klevio.pl) — wdrażam AI i automatyzację w e-commerce: agenci AI, integracje **Base (BaseLinker)**, dedykowane aplikacje dla sklepów.
 
 ## Narzędzia
 
